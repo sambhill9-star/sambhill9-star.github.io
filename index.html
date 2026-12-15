@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sam Hill</title>
+<meta name="claude:search" content="Personal portfolio for Sam Hill, a high school student at East Forsyth High School, class of 2027. Photo-rich editorial layout featuring Your Own Time indie rock band, Young Life and WyldLife volunteer work, the Rankify iOS app, and extracurriculars.">
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Golden-hour amber from mountain photography. Lora + Source Sans 3. Photo-forward editorial. */
+:root {
+  --bg: #ffffff;
+  --ink: #1e1d1b;
+  --mid: #807c75;
+  --accent: #b8862e;
+  --rule: #e8e5e0;
+  --surface: #faf9f7;
+  --radius: 6px;
+  --font-display: 'Lora', Georgia, serif;
+  --font-body: 'Source Sans 3', system-ui, sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #151514;
+    --ink: #e8e6e2;
+    --mid: #918d86;
+    --accent: #d4a24e;
+    --rule: #2a2826;
+    --surface: #212120;
+    color-scheme: dark;
+  }
+}
+
+:root[data-theme="dark"] {
+  --bg: #151514;
+  --ink: #e8e6e2;
+  --mid: #918d86;
+  --accent: #d4a24e;
+  --rule: #2a2826;
+  --surface: #212120;
+  color-scheme: dark;
+}
+
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: var(--font-body);
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+img { display: block; max-width: 100%; }
+
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 2px; }
+
+.wrap { max-width: 920px; margin: 0 auto; padding: 0 24px; }
+.narrow { max-width: 740px; margin: 0 auto; padding: 0 24px; }
+
+.hero-img {
+  width: 100%;
+  height: 440px;
+  object-fit: cover;
+  object-position: center 40%;
+}
+
+.name-block { padding: 52px 0 44px; }
+
+.name-block h1 {
+  font-family: var(--font-display);
+  font-size: 4.5rem;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+  margin-bottom: 18px;
+}
+
+.name-block p {
+  font-size: 1.1rem;
+  color: var(--mid);
+  max-width: 50ch;
+  line-height: 1.7;
+}
+
+.about {
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  gap: 40px;
+  align-items: start;
+  padding: 48px 0;
+  border-top: 1px solid var(--rule);
+}
+
+.about-photo {
+  border-radius: var(--radius);
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+  object-position: center 15%;
+}
+
+.about-text p {
+  color: var(--mid);
+  font-size: 0.95rem;
+  line-height: 1.8;
+  max-width: 46ch;
+}
+
+.about-text p + p { margin-top: 14px; }
+
+.sh {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.5rem;
+  font-weight: 400;
+  text-wrap: balance;
+  margin-bottom: 24px;
+}
+
+.band { padding: 48px 0; border-top: 1px solid var(--rule); }
+
+.band-name {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 400;
+  margin-bottom: 8px;
+}
+
+.band-genre {
+  font-size: 0.9rem;
+  color: var(--accent);
+  font-weight: 500;
+  margin-bottom: 16px;
+}
+
+.band p {
+  color: var(--mid);
+  font-size: 0.95rem;
+  line-height: 1.8;
+  max-width: 54ch;
+}
+
+.music-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  gap: 10px;
+  height: 540px;
+  margin-top: 32px;
+}
+
+.music-grid img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: var(--radius);
+}
+
+.music-main { grid-row: 1 / 3; }
+
+.accent-photo { margin: 48px 0; }
+
+.accent-photo img {
+  width: 100%;
+  height: 500px;
+  object-fit: cover;
+  object-position: center 50%;
+}
+
+.involvement { padding: 48px 0; border-top: 1px solid var(--rule); }
+
+.inv-grid { display: grid; gap: 28px; }
+
+.inv-item h3 {
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 1rem;
+  margin-bottom: 4px;
+}
+
+.inv-item .inv-role {
+  font-size: 0.85rem;
+  color: var(--accent);
+  font-weight: 500;
+  margin-bottom: 6px;
+}
+
+.inv-item p {
+  font-size: 0.9rem;
+  color: var(--mid);
+  line-height: 1.7;
+  max-width: 54ch;
+}
+
+.work { padding: 48px 0; border-top: 1px solid var(--rule); }
+
+.work-entry { display: flex; gap: 20px; align-items: baseline; }
+
+.work-entry h3 { font-weight: 600; font-size: 1rem; white-space: nowrap; }
+
+.work-entry p { font-size: 0.9rem; color: var(--mid); }
+
+.project-section { padding: 48px 0; border-top: 1px solid var(--rule); }
+
+.project-card {
+  background: var(--surface);
+  border-radius: 10px;
+  padding: 32px;
+}
+
+.project-card h3 {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 400;
+  margin-bottom: 10px;
+  color: var(--accent);
+}
+
+.project-card p {
+  font-size: 0.95rem;
+  color: var(--mid);
+  line-height: 1.75;
+  max-width: 54ch;
+}
+
+.tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+
+.tag {
+  font-size: 0.78rem;
+  font-weight: 600;
+  background: var(--bg);
+  color: var(--mid);
+  padding: 5px 14px;
+  border-radius: 100px;
+}
+
+.skills-section { padding: 36px 0; border-top: 1px solid var(--rule); }
+
+.skills { font-size: 0.95rem; color: var(--mid); line-height: 1.9; }
+
+.skills strong { color: var(--ink); font-weight: 500; }
+
+.interests { padding: 36px 0; border-top: 1px solid var(--rule); }
+
+.interests p {
+  font-size: 0.95rem;
+  color: var(--mid);
+  line-height: 1.8;
+  max-width: 54ch;
+}
+
+footer {
+  padding: 44px 0 56px;
+  border-top: 1px solid var(--rule);
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+footer a { font-size: 0.9rem; font-weight: 500; }
+.copyright { font-size: 0.8rem; color: var(--mid); }
+
+@media (max-width: 640px) {
+  .hero-img { height: 260px; }
+  .name-block { padding: 36px 0 32px; }
+  .name-block h1 { font-size: 3rem; }
+  .about { grid-template-columns: 1fr; gap: 24px; }
+  .about-photo { max-width: 220px; }
+  .music-grid {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto;
+    height: auto;
+  }
+  .music-main { grid-row: auto; height: 380px; }
+  .music-grid img:not(.music-main) { height: 220px; }
+  .accent-photo img { height: 340px; }
+  .work-entry { flex-direction: column; gap: 4px; }
+  footer { flex-direction: column; gap: 12px; align-items: flex-start; }
+}
+</style>
+</head>
+<body>
+
+<img src="photos/mountains.jpeg" alt="Mountain landscape at golden hour with fall colors" class="hero-img">
+
+<div class="narrow">
+  <div class="name-block">
+    <h1>Sam Hill</h1>
+    <p>Guitarist in Your Own Time, iOS developer, and Young Life volunteer. Junior at East Forsyth High School, graduating 2027.</p>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="about">
+    <img src="photos/summit.jpeg" alt="Sam on a mountain summit" class="about-photo">
+    <div class="about-text">
+      <p>I like building things and being outside. Right now that means playing guitar in an indie rock band, developing an iPhone app called Rankify, volunteering with middle schoolers through WyldLife, and working at a golf course. When I'm not doing any of that, I'm probably somewhere in the mountains.</p>
+      <p>I'm drawn to anything where you can put in the work and watch it come together. A song, an app, a hike to a summit.</p>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="band">
+    <h2 class="band-name">Your Own Time</h2>
+    <div class="band-genre">Indie rock</div>
+    <p>I play guitar in Your Own Time. We play indie rock in the vein of The Backseat Lovers, Mt. Joy, and Flipturn. The kind of stuff that sounds best outside with a crowd. We write our own music and play live shows around the area.</p>
+    <div class="music-grid">
+      <img src="photos/performing.jpeg" alt="Performing guitar on stage with the band" class="music-main">
+      <img src="photos/crowd.jpeg" alt="Crowd at a Your Own Time show">
+      <img src="photos/band-group.jpeg" alt="Your Own Time group photo on stage">
+    </div>
+  </div>
+</div>
+
+<div class="accent-photo">
+  <img src="photos/guitar-lake.jpeg" alt="Playing guitar by a mountain lake at dusk">
+</div>
+
+<div class="narrow">
+  <div class="involvement">
+    <h2 class="sh">Involvement</h2>
+    <div class="inv-grid">
+      <div class="inv-item">
+        <h3>Young Life / WyldLife</h3>
+        <div class="inv-role">Volunteer leader</div>
+        <p>I serve middle schoolers through WyldLife, the middle school ministry of Young Life. I play guitar for Young Life club nights and help lead Campaigners, a weekly small group for students. Been involved for multiple years.</p>
+      </div>
+      <div class="inv-item">
+        <h3>FBLA</h3>
+        <div class="inv-role">Member</div>
+        <p>Future Business Leaders of America at East Forsyth High School.</p>
+      </div>
+      <div class="inv-item">
+        <h3>Songwriter's Club</h3>
+        <div class="inv-role">Member</div>
+        <p>East Forsyth High School songwriting group.</p>
+      </div>
+      <div class="inv-item">
+        <h3>Golf</h3>
+        <div class="inv-role">Varsity, freshman year</div>
+        <p>Played varsity golf at East Forsyth my freshman year.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="work">
+    <h2 class="sh">Work</h2>
+    <div class="work-entry">
+      <h3>Hampton Golf Course</h3>
+      <p>Currently working at the course, staying close to the game and the outdoors.</p>
+    </div>
+  </div>
+
+  <div class="project-section">
+    <h2 class="sh">Rankify</h2>
+    <div class="project-card">
+      <h3>Social ranking for iPhone</h3>
+      <p>A social ranking app where you rank movies, TV, games, music, and books through head to head matchups. Features tier lists, a friends feed, taste quizzes, game modes, and shareable story cards. Built from scratch in SwiftUI with over 200 curated content packs.</p>
+      <div class="tags">
+        <span class="tag">Swift</span>
+        <span class="tag">SwiftUI</span>
+        <span class="tag">iOS</span>
+        <span class="tag">Python</span>
+        <span class="tag">UI/UX</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="skills-section">
+    <h2 class="sh">Skills</h2>
+    <p class="skills"><strong>Swift</strong>, <strong>SwiftUI</strong>, <strong>Python</strong>, <strong>iOS Development</strong>, <strong>UI/UX Design</strong>, <strong>Git</strong>, <strong>Songwriting</strong>, <strong>Guitar</strong></p>
+  </div>
+
+  <div class="interests">
+    <h2 class="sh">Outside of everything</h2>
+    <p>I love being outdoors. Hiking, mountains, anywhere with a view. That's where I recharge. If I could play guitar on a mountain every day, I would.</p>
+  </div>
+
+  <footer>
+    <a href="https://instagram.com/Sam_bhill" target="_blank" rel="noopener">@Sam_bhill on Instagram</a>
+    <span class="copyright">&copy; 2026 Sam Hill</span>
+  </footer>
+</div>
+
+</body>
+</html>
